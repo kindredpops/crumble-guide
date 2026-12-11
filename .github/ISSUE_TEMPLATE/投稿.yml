@@ -1,0 +1,39 @@
+name: 饼干配置投稿
+description: 补一条糖符文 / 队伍 / 宠物搭配，或指出数据错误
+title: "[投稿] "
+labels: ["投稿"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢投稿！提交后维护者审核合并，所有人下次打开图鉴就能看到。
+  - type: input
+    id: cookie
+    attributes:
+      label: 饼干名称
+      placeholder: 例如 凯恩饼干
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 投稿类型
+      options:
+        - 糖符文搭配
+        - 队伍配置
+        - 宠物搭配
+        - 数据纠错
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: 具体内容
+      placeholder: 例如：第 2 条糖符文建议换成「攻击力提升」，公会讨伐战里更稳。
+    validations:
+      required: true
+  - type: input
+    id: nick
+    attributes:
+      label: 你的昵称（可不填）
+      placeholder: 留空就是匿名投稿
