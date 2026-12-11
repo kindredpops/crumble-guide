@@ -4,6 +4,7 @@ on:
   push:
     paths-ignore:
       - data.json
+      - img/**
   schedule:
     - cron: "17 20 * * *"
   workflow_dispatch:
@@ -22,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: 安装依赖
-        run: pip install lxml opencc-python-reimplemented
+        run: pip install lxml opencc-python-reimplemented pillow
 
       - name: 抓取原站数据
         run: python sync.py --out data.json
@@ -30,13 +31,16 @@ jobs:
       - name: 应用人工审核的修正
         run: python apply_overrides.py
 
+      - name: 下新角色图片（192px）
+        run: python fetch_images.py
+
       - name: 提交变更
         run: |
           git config user.name "crumble-sync-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data.json
+          git add data.json img
           if git diff --staged --quiet; then
-            echo "数据没有变化，跳过提交"
+            echo "没有变化，跳过提交"
           else
             git commit -m "chore: sync data $(date -u +%F)"
             git push
