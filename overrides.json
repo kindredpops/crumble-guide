@@ -1,0 +1,6 @@
+{
+  "_说明": "这里放人工审核通过的修正，每次自动同步后会被重新应用，不会被爬虫覆盖。cookies 用 slug 做 key，teams 用 id 做 key，pets 用 id 做 key，value 是要覆盖的字段。",
+  "cookies": {},
+  "teams": {},
+  "pets": {}
+}
